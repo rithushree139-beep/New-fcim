@@ -1,0 +1,38 @@
+import {existsSync,readFileSync,statSync} from 'node:fs'
+import {routes} from '../src/views.js'
+import assert from 'node:assert/strict'
+import content from '../src/content.js'
+assert.equal(content.projects.length,19)
+assert.equal(content.pdfs.length,19)
+assert.equal(content.clients.length,32)
+for(const [slug] of Object.entries(routes)){
+  const file='dist'+(slug==='/'?'/index':slug)+'.html'
+  const page=readFileSync(file,'utf8')
+  assert.equal(page.match(/<h1>/g)?.length,1,file)
+  for(const [,href] of page.matchAll(/(?:src|href)="(\/[^"]*)"/g)){
+    const path=decodeURIComponent(href.split(/[?#]/)[0])
+    if(routes[path])continue
+    const local='dist'+path
+    assert(existsSync(local)&&statSync(local).size>0,local)
+  }
+}
+for(const [url] of content.pdfs){
+ const pdf=readFileSync('dist'+decodeURIComponent(url))
+ assert.equal(pdf.subarray(0,5).toString(),'%PDF-')
+}
+console.log('Verified all '+Object.keys(routes).length+' pages and the local links, images and PDFs.')
+assert(routes['/portfolio'])
+assert.equal(content.reviews.length,6)
+assert.equal(content.projects.filter(p=>p.challenge&&p.approach&&p.outcome).length,9)
+for(const file of ['index','work','portfolio','about','testimonials','services','careers','contact','quote']){
+ const html=readFileSync('dist/'+file+'.html','utf8')
+ assert(html.includes('/flying-colours.png') && html.includes('/flying-colours-white.png'))
+}
+assert.equal(readFileSync('dist/index.html','utf8').match(/data-slide="/g).length,6)
+assert.equal(readFileSync('dist/work.html','utf8').match(/class="preview-print"/g).length,19)
+assert.equal(readFileSync('dist/work.html','utf8').match(/class="mount"/g).length,19)
+for(const slug of Object.keys(routes).filter(path=>path.startsWith('/work/'))){
+ const html=readFileSync('dist'+slug+'.html','utf8')
+ assert(html.includes('id="art-view"') && html.includes('data-zoom'),slug)
+ assert(html.includes('project='),slug)
+}

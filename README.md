@@ -1,0 +1,48 @@
+# Flying Colours Integrative Media
+
+This is a Vite and Three.js multi-page advertising studio site. The production build pre-renders 30 pages (including /portfolio as an alternate address for /work) and a separate 404 page. The homepage loads Three.js on interaction and uses local posters until a successful render. Drag the megaphone or use the arrow keys. Home and double-click reset it.
+
+## Development
+
+Use Node 22.12+ or 24 and run these commands from the project root.
+
+```sh
+npm ci
+npm run dev
+npm run build
+node tools/verify.mjs
+npm run preview -- --host 0.0.0.0 --port 3000 --strictPort
+```
+
+Serve the build over HTTP with extensionless HTML routing. The included Vercel configuration enables clean URLs. Set SITE_URL to the final public origin before building so the social image resolves to that site. The default is the supplied Flying Colours domain.
+
+## Editing
+
+- src/content.js holds the projects, PDFs, services, job listings, client names, testimonials and legal text.
+- src/views.js contains the page templates, studio details and navigation. The form actions live in src/main.js.
+- src/model.js defines the custom procedural megaphone and lighting. src/controls.js and src/viewer.js handle input and rendering. The stills in public match the three finishes.
+- src/artwork.js defines the crop, paper angle and background for each portfolio thumbnail. src/gallery.js handles pointer tilt and the full-size viewer. Project enquiries prefill the service and a message naming the selected project.
+- public/reel.mp4 is an original 20-second, 24 fps showreel. The optional tools/reel.py script uses Pillow, NumPy, SciPy and FFmpeg with libx264 and AAC. Move the existing MP4 aside before rerendering. The script protects the existing file from overwrites.
+- The project includes local artwork and documents. A typical source download is around 75 MB. PDFs are only downloaded when visitors open them.
+
+## Forms
+
+The homepage quote dialog and the /quote page open a WhatsApp draft addressed to +91 98468 93091. Contact inquiries open a draft to info@fcim.in. Visitors confirm delivery in their messaging app.
+
+Applications default to an email draft. To use a Supabase application inbox, set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY for an authorised project and rebuild. Only use a browser-safe publishable key. The REST endpoint expects the job_applications table with full_name, email, phone, role, years_experience, portfolio_url and message columns. Enable row-level security and allow only intended inserts from the public form. Keep reads private. The form offers an email fallback if the insert fails.
+
+## Content and rights
+
+The public references at https://fcim.in/ and https://flying-colours-universe.vercel.app/ supplied the studio information, identity, client logos, case studies, artwork, brochure PDFs and legal text. These assets remain the property of the studio and respective rights holders. Confirm usage rights and current openings before a public launch. The procedural model and soundtrack were created for this redesign. Inter is distributed under the SIL Open Font License in public/inter-license.txt. Three.js is MIT licensed. See public/three-license.txt.
+
+## Reconciliation notes
+
+- The burgundy logo in the header and the white version in the footer and reel are the original butterfly wordmarks from fcim.in. The favicon shows its butterfly. The layout, product model, interactive controls and reel are custom work. Neither site’s decorative hero artwork is used.
+- All 32 client files and the 18 numbered portfolio artwork files matched the fcim.in files byte for byte. Both brochure lists have the same 19 filenames. The full catalogue contains 19 distinct projects, including the Veggio app entry. The fcim.in portfolio listed AJFAN twice. Design 5 shows Vedha coconut oil, so it appears under Vedha. Veggio uses the client identity from the Universe reference.
+- The four homepage testimonial credits on fcim.in conflict with its full Testimonials page. The six names and roles in the redesign follow the dedicated Testimonials page, including the unusual first credit “Cosmos, CEO, Praseeth”. Verify those four credits with the studio before public release.
+- Case study descriptions have been consolidated and edited for accuracy. Text about food websites on motorcycle, ceramic and motor oil projects was excluded in favour of the actual artwork. Search and category filters cover the distinct types of work represented. Empty source filters were omitted.
+- The job application database is optional. No keys, production submissions or customer data are included in this archive.
+
+## Butterfly entrance
+
+On the homepage, the butterfly follows a curved path from the right edge to the original header mark. The flight lasts 2.7 seconds on desktop and 2.15 seconds on compact screens. The wing paths and timing are in `src/entrance.js`. The full static logo is restored when the flight ends, on user input, or when the viewport changes. Reduced motion skips the flight. No animation service or external artwork is required.
