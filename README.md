@@ -51,7 +51,7 @@ On the homepage, the butterfly follows a curved path from the right edge to the 
 
 Select the waveform in the header or footer to pause decorative motion across pages. The site remembers this setting in local storage and respects the device's reduced motion preference. Select the logo at the top of the homepage to replay the butterfly. Internal page links use a two-layer curtain on desktop and mobile. The reduced motion and pause settings skip it. Downloads, external links, same-page anchors and quick quote dialogs retain their own interactions.
 
-The home print shelf supports keyboard arrows, swipe, drag and selection of adjacent covers. The PDF opens on demand. The poster studio uses SVG shapes and live text, with a downloadable animated SVG and an 1800 × 2250 PNG. Headline editing and export happen in the browser. Edit src/editions.js for the shapes, palettes and shelf order, src/playground.js for the interactions and src/motion.js for the site-wide motion controls.
+The home print shelf supports keyboard arrows, swipe, drag and selection of adjacent covers. The PDF opens on demand. The poster studio uses SVG shapes and live text, with a downloadable animated SVG and an 1800 × 2250 PNG. Headline editing and export happen in the browser. Edit src/editions.js for the shelf order, src/playground.js for the shelf interactions and src/motion.js for the site-wide motion controls.
 
 
 ## Inside pages
@@ -59,3 +59,9 @@ The home print shelf supports keyboard arrows, swipe, drag and selection of adja
 The openings in src/openings.js use FCIM's existing print work and original CSS layouts. The animation and interaction code lives in src/inside.css, src/inside.js and src/curtain.js. The quote brief mirrors selected fields on the device. Only a same-site destination path is held temporarily in session storage for the curtain transition.
 
 The design research used the public galleries at MotionSites, Header Design, SceneAI, Lafys and AnimatedWebs for composition and motion references. No third-party template code or gallery previews are included.
+
+## Design tools
+
+The poster studio lives at /#studio. Edit src/atelier.js for the SVG designs and src/poster.js for live controls, mirrored drawing and flat SVG/PNG export. The box is a six-sided CSS 3D mockup. Its faces use the same artwork and headline as the flat design. The studio keeps up to 25 strokes in the current page and supports undo, clear and reset. The speed slider controls the animated SVG independently of the on-site motion preference.
+
+The colour studies in src/collections.js are hand-picked visual interpretations of each project. They are not official brand colour standards. Each link sends five hex values to the poster studio. Moodboards store project slugs locally, with a PNG export generated entirely on device. Only project titles or the selected service indices travel to the quote page, where visitors can edit the message before sending it. The Vedha walkthrough is an editorial interpretation of the designs in the portfolio.

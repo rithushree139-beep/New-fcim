@@ -1,5 +1,7 @@
+import {pin,board,mix,process,pigments} from './collections.js'
 import {spread,printStack,caseOpener,identity,colourBook,badge,letter,voices,slip,number} from './openings.js'
-import {posterMaker,rack} from './editions.js'
+import {posterMaker} from "./atelier.js"
+import {rack} from './editions.js'
 import {artboard} from './artwork.js'
 import content from './content.js'
 const {projects,pdfs,services,reviews,clients,roles,legal,studio,storyNotes,values}=content
@@ -38,7 +40,7 @@ function hero(){
  <div class="pitch">
  <h1><span class="line">Make</span> <br><span class="line">noise${dot}</span></h1>
  <p>A creative studio in Thalassery, Kerala. We build brands, run ad campaigns and design websites for businesses worldwide.</p>
- <button class="play" id="play"><span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 3.2Q5 2 6.3 2.8L17 9.2Q18.2 10 17 10.8L6.3 17.2Q5 18 5 16.8Z" fill="currentColor"/></svg></span>Play showreel<small>00:20</small></button>
+ <div class="hero-links"><button class="play" id="play"><span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 3.2Q5 2 6.3 2.8L17 9.2Q18.2 10 17 10.8L6.3 17.2Q5 18 5 16.8Z" fill="currentColor"/></svg></span>Play showreel<small>00:20</small></button><a class="try-art" href="#studio">Design a poster ↓</a></div>
  </div>
  <div class="stage">
  <div class="shadow"></div>
@@ -59,7 +61,7 @@ function hero(){
  <dialog id="reel" aria-label="Flying Colours showreel"><button class="close" aria-label="Close showreel">×</button><video playsinline controls preload="none" aria-describedby="transcript" src="/reel.mp4"></video><p id="transcript" class="sr">Instrumental soundtrack. Flying Colours presents posters for Refresh Cycles and Vedha, Phoenix Dates flyers, a Riyadh Villas brochure, and packaging for Advi.</p></dialog>
  </section>`
 }
-const cards=(list,archive=false,featured=false)=>`<div class="cards ${archive?'archive':''}">${list.map((p,i)=>`<a ${featured&&i>2?'hidden':''} class="card" data-type="${p.category}" href="/work/${p.slug}">${artboard(p.slug)}<h3>${p.title} ${arrow}</h3><small>${p.category}</small>${archive?`<p>${p.desc}</p>`:''}</a>`).join('')}</div>`
+const cards=(list,archive=false,featured=false)=>`<div class="cards ${archive?'archive':''}">${list.map((p,i)=>`<article ${featured&&i>2?'hidden':''} class="card" data-type="${p.category}"><a href="/work/${p.slug}">${artboard(p.slug)}<h3>${p.title} ${arrow}</h3><small>${p.category}</small>${archive?`<p>${p.desc}</p>`:''}</a>${archive?pin(p):''}</article>`).join('')}</div>`
 const stats=`<dl class="stats">${[['15','Years of experience'],['2,500','Projects completed'],['1,000','Happy clients'],['15','Countries served']].map(([n,t])=>`<div><dt>${t}</dt><dd>${n}<span>+</span></dd></div>`).join('')}</dl>`
 const serviceList=(full=false)=>services.map(([title,text,items,description],i)=>`<details id="service-${i+1}"><summary><small>0${i+1}</small>${title}</summary><div><p>${text}</p>${full?`<p>${description}</p><h3>What we deliver</h3>`:''}<ul>${items.map(item=>`<li>${item}</li>`).join('')}</ul>${quote('/quote?service='+encodeURIComponent(title),'Request a quote')}</div></details>`).join('')
 const review=([text,by],hidden=false)=>`<figure ${hidden?'hidden':''}><div aria-label="5 out of 5 stars">★★★★★</div><blockquote>${text}</blockquote><figcaption>${by}</figcaption></figure>`
@@ -93,7 +95,7 @@ function home(){
 const intro=(kicker,title,p='',extra='')=>`<div class="intro"><small>${kicker}</small><h1>${title}${dot}</h1>${p?`<p>${p}</p>`:''}${extra}</div>`
 function work(){
  return spread('wall',intro('Portfolio','Selected work','Explore 19 projects from packaging and campaigns to digital products. Pick a print or browse the full collection below.'),printStack())+
- `<div class="between filters"><input type="search" id="find" aria-label="Search projects" placeholder="Search projects"><button class="layout-choice" type="button" aria-pressed="false">List view</button><a href="#print">Open PDF library ↓</a></div>${categoryButtons(projects,'Filter projects')}<p id="count" role="status">19 projects</p>${cards(projects,true)}
+ `<div class="between filters"><input type="search" id="find" aria-label="Search projects" placeholder="Search projects">${board(projects)}<button class="layout-choice" type="button" aria-pressed="false">List view</button><a href="#print">Open PDF library ↓</a></div>${categoryButtons(projects,'Filter projects')}<p id="count" role="status">19 projects</p>${cards(projects,true)}
  <section id="print" class="block"><small>PDF library</small><div class="between"><h2>Brochures & catalogues${dot}</h2></div><div class="print-grid">${pdfs.map(([url,img,name,pages])=>`<article><a target="_blank" rel="noopener" href="${url}"><img loading="lazy" src="${img}" alt=""><h3>${name} ↗</h3><small>PDF · ${pages} ${pages==='1'?'page':'pages'}</small></a><button class="preview-print" aria-label="Preview ${name}">Preview PDF</button></article>`).join('')}</div>
  <dialog id="reader" aria-labelledby="doc-name"><div class="reader-toolbar"><h3 id="doc-name"></h3><a target="_blank" rel="noopener">Open PDF ↗</a><button class="close" aria-label="Close PDF preview">×</button></div><iframe title="Brochure preview"></iframe></dialog></section>`
 }
@@ -101,7 +103,7 @@ function project(p){
  const next=projects[(projects.indexOf(p)+1)%projects.length]
  const related={Web:2,'UI/UX':3,Packaging:4,Labels:4,Brochures:4}
  const service=services[related[p.category]??0][0]
- return caseOpener(p,intro('<a href="/work">← All work</a> &nbsp; / &nbsp; '+p.category,p.title,p.desc))+
+ return caseOpener(p,intro('<a href="/work">← All work</a> &nbsp; / &nbsp; '+p.category,p.title,p.desc,'<div class="case-board">'+pin(p)+board(projects)+'</div>'))+
  `<dialog id="art-view" aria-labelledby="art-name"><div class="reader-toolbar">
  <h3 id="art-name">${p.title}</h3><button data-zoom aria-pressed="false">Zoom in</button>
  <a href="${p.image}" target="_blank" rel="noopener">Original ↗</a>
@@ -110,12 +112,14 @@ function project(p){
  <div class="project-meta"><div><small>Client</small><h3>${p.client}</h3></div><div><small>Category</small><h3>${p.category}</h3></div>
  ${p.brochure?`<a href="/brochure/${p.brochure}" target="_blank" rel="noopener">Read the company profile (PDF) ↗</a>`:''}</div>
  ${['challenge','approach','outcome'].map(key=>p[key]?`<div class="copy"><h3>The ${key}</h3><p>${p[key]}</p></div>`:'').join('')}
+ ${pigments(p)}
  <div class="project-invite">${quote('/quote?service='+encodeURIComponent(service)+'&amp;project='+encodeURIComponent(p.title),'Start a similar project')}</div>
  <a class="next-work" href="/work/${next.slug}"><div><small>Next project</small><h2>${next.title} ${arrow}</h2></div>${artboard(next.slug)}</a>`
 }
 function about(){
  return spread('studio',intro('The studio',firm,'Our studio in Thalassery, Kerala helps startups and established businesses build a recognisable identity, find customers and grow through design, advertising and digital experiences.'),identity())+
  studio.map(([h,p],i)=>`<section class="story"><img loading="lazy" alt="" src="${['/riyadh-villas-spread.webp','/ubics-water-tanks.webp','/vedha.webp'][i]}"><div><small>0${i+1} / ${['Our story','Our approach','Our partnerships'][i]}</small><h2>${h}${dot}</h2><p>${p}</p><p>${storyNotes[i]}</p></div></section>`).join('')+
+ process()+
  `<section class="block"><h2>Our values${dot}</h2><div class="values">${values.map(([t,p])=>`<div><h3>${t}</h3><p>${p}</p></div>`).join('')}</div>${stats}</section><section class="block" id="clients"><h2>Our clients${dot}</h2><div class="logos">${clients.map((name,i)=>`<img src="/clients/${i+1}.jpg" alt="${name}" title="${name}" loading="lazy">`).join('')}</div></section>`
 }
 
@@ -132,7 +136,7 @@ const tel=()=>field('Phone','phone','tel',false,'maxlength="40" autocomplete="te
 const formEnd=(label,text)=>`<div class="wide"><p class="note">* Required fields. ${text}</p><button class="btn" type="submit">${label} ${arrow}</button><p class="status" role="status"></p></div></form>`
 function contact(){
  return spread('mailroom',intro('Get in touch','Say the first line','Tell us what you’re planning, or call the studio in Thalassery with questions about our services and pricing.'),letter())+`
- <div class="columns"><div class="contact"><h3>Studio</h3><p>${address}</p><div>Phone &nbsp; ${phone}</div><div>Mobile &nbsp; ${mobile}</div><div>Email &nbsp; ${email}</div><div>${whatsapp}</div>${quote('/quote','Get a quote via WhatsApp')}</div>
+ <div class="columns"><div class="contact"><h3>Studio</h3><button class="copy-address" type="button">Copy contact details</button><p>${address}</p><div>Phone &nbsp; ${phone}</div><div>Mobile &nbsp; ${mobile}</div><div>Email &nbsp; ${email}</div><div>${whatsapp}</div>${quote('/quote','Get a quote via WhatsApp')}</div>
  <div><h3 class="message-title">Send us a message</h3><form id="contact">${how()}${mail()}${field('Subject','subject','text',true,'class="subject" maxlength="180"')}${field('Tell us about the project','message','textarea')}${formEnd('Open email draft','Send from your email app to complete your enquiry.')}<a href="mailto:info@fcim.in?subject=New%20project%20inquiry">Or email us directly ↗</a></div></div>
  <iframe class="map" title="Studio map in Thalassery" loading="lazy" src="https://www.google.com/maps?q=11.7486,75.4827&amp;output=embed"></iframe>
  <a href="https://www.google.com/maps?q=11.7486,75.4827" target="_blank" rel="noopener">Open in Google Maps ↗</a>`
@@ -147,15 +151,15 @@ function quoteForm(){
 }
 function careers(){
  return spread('vacancies',intro('Careers','Work with us','Explore roles in design, film, strategy and engineering. Share a project you’re proud of and tell us what you did.','<a class="btn badge-link" href="#role-0">View role ↓</a>'),badge())+
- `<h2 class="sub" id="jobs">Open roles (6)</h2>${roles.map(([role,where,desc],i)=>`<article class="role" id="role-${i}"><div><h3>${role}</h3><p>${where}</p></div><p>${desc}</p><a href="#apply" data-role="${role}" aria-label="Apply for ${role}">Apply ↘</a></article>`).join('')}
+ `<h2 class="sub" id="jobs" aria-live="polite">Open roles (6)</h2><div class="job-choices">${['All','Studio','Digital','Film','Strategy'].map((s,i)=>`<button aria-pressed="${!i}">${s}</button>`).join('')}</div>${roles.map(([role,where,desc],i)=>`<article class="role" data-team="${where.split(' ')[0]}" id="role-${i}"><div><h3>${role}</h3><p>${where}</p></div><p>${desc}</p><a href="#apply" data-role="${role}" aria-label="Apply for ${role}">Apply ↘</a></article>`).join('')}
  <section class="block" id="apply"><div class="between"><h2>Tell us who you are${dot}</h2></div>
  <form id="application"><input name="website" type="text" tabindex="-1" autocomplete="off" hidden>${how()}${mail()}${tel()}${field('Years of experience','years_experience','text',false,'placeholder="e.g. 5" maxlength="40"')}${field('Applying for','role',[...roles.map(r=>r[0]),'Open application'])}${field('Portfolio / website','portfolio_url','url',false,'placeholder="https://" pattern="https?://.+" maxlength="500"')}${field('Tell us about your work','message','textarea',true,'minlength="10"')}${formEnd('Send application','')}</section>`
 }
 export const routes={
  '/':['FCIM',home],'/work':['Work',work],'/portfolio':['Portfolio',work],'/about':['About',about],
- '/services':['Services',()=>spread('palette',intro('What we do','Six disciplines. One standard','Explore what each service includes, or ask us to put together a plan for your project.'),colourBook())+serviceList(true)+`<div class="between block custom"><div><h2>Need a custom solution?</h2><p>Tell us what you have in mind and we’ll put together a plan for your business.</p></div>${quote('/quote?service=Other','Discuss your project')}</div>`],
+ '/services':['Services',()=>spread('palette',intro('What we do','Six disciplines. One standard','Explore what each service includes, or ask us to put together a plan for your project.'),colourBook())+serviceList(true)+mix(services)+`<div class="between block custom"><div><h2>Need a custom solution?</h2><p>Tell us what you have in mind and we’ll put together a plan for your business.</p></div>${quote('/quote?service=Other','Discuss your project')}</div>`],
  '/careers':['Careers',careers],'/quote':['Get a quote',enquiry],'/contact':['Contact',contact],
- '/testimonials':['Testimonials',()=>spread('voices-page',intro('Testimonials','In our clients’ words'),voices())+'<div class="reviews">'+reviews.map(r=>review(r)).join('')+'</div>'+start]
+ '/testimonials':['Testimonials',()=>spread('voices-page',intro('Testimonials','In our clients’ words'),voices())+'<div class="reviews">'+reviews.map((r,i)=>{const item=projects.find(p=>p.slug===['','advi-puttupodi','british-chef-cooker','veggio','ubics-cables',''][i]);return item?review(r).replace('</figure>',`<a class="reference" href="/work/${item.slug}">Explore ${item.title} ↗</a></figure>`):review(r)}).join('')+'</div>'+start]
 }
 for(const key in legal){
  const title=key==='terms'?'Terms of Service':'Privacy Policy'

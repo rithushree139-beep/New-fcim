@@ -1,8 +1,10 @@
+import {explore} from './explore.js'
 import {curtain} from './curtain.js'
 import {inside} from './inside.js'
 import "./inside.css"
 import {reduced} from './motion.js'
-import {startShelf,setupPoster} from './playground.js'
+import {setupPoster} from "./poster.js"
+import {startShelf} from './playground.js'
 import {gallery} from './gallery.js'
 import {flyIn} from './entrance.js'
 import {controls} from './controls.js'
@@ -228,4 +230,4 @@ if(quickQuote){
 }
 
 curtain(reduced)
-if(document.querySelector('.inner'))inside(reduced)
+if(document.querySelector('.inner')){inside(reduced);explore()}

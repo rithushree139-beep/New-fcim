@@ -22,7 +22,7 @@ for(const button of document.querySelectorAll('.motion-switch')){
 system.addEventListener('change',update)
 update()
 
-const selector='.card, .copy, .reviews figure, .logos img, .role, .values>div, .print-grid article, .project-meta, .next-work, .story, .block>.between, details, .contact, .foot-grid>div, footer h2, .maker, .featured, .stats, .rack-controls'
+const selector='.card, .copy, .reviews figure, .logos img, .role, .values>div, .print-grid article, .project-meta, .next-work, .story, .block>.between, details, .contact, .foot-grid>div, footer h2, .lab-head, .featured, .stats, .rack-controls'
 const counter=new Intl.NumberFormat('en-US')
 function count(box){
  for(const el of box.querySelectorAll('dd')){

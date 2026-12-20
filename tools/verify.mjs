@@ -54,3 +54,15 @@ for(let i=1;i<=content.services.length;i++){
 for(const [page,element] of Object.entries({careers:'hanging',testimonials:'voices',quote:'slip',contact:'postcard',work:'pinboard',about:'identity',privacy:'policy',terms:'policy'})){
  assert(readFileSync('dist/'+page+'.html','utf8').includes('class="'+element+'"'),page)
 }
+for(const id of ['typeface','shuffle','speed','clear-ink','reset-design','studio'])assert(home.includes('id="'+id+'"'))
+assert(home.includes('data-format="box"'))
+const catalogue=readFileSync('dist/work.html','utf8')
+for(const p of content.projects){
+ const detail=readFileSync('dist/work/'+p.slug+'.html','utf8')
+ assert.equal(detail.match(/data-hex="/g)?.length,5)
+ assert.match(detail,/href="\/\?inks=[0-9A-F]{30}#studio"/)
+ assert(catalogue.includes('data-pin="'+p.slug+'"'))
+ assert(detail.includes('data-pin="'+p.slug+'"'))
+}
+assert.equal(servicesPage.match(/data-mix="/g).length,6)
+console.log('Verified the design studio, 19 project palettes and bookmarks, and six service choices.')

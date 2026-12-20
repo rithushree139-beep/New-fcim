@@ -80,7 +80,7 @@ export async function flyIn(logo, motion) {
     const tail=Math.min(.14,t)
     const points=[]
     for(let i=0;i<=22;i++){
-      const point=flightPath(t-tail*i/22)
+      const point=flightPath(clamp(t-tail*i/22))
       points.push(point.x.toFixed(1)+','+point.y.toFixed(1))
     }
     trail.setAttribute('d','M'+points.join(' L'))

@@ -411,22 +411,6 @@ a>.arrow:not(.btn .arrow,.card .arrow),.down .arrow{display:inline-block;vertica
  .rack-controls .btn{white-space:nowrap;padding:.95em 1.1em;gap:.5em}
 }
 
-/* In-browser poster workshop */
-.maker{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:6vw}
-.design>small,.next-work small{display:block;font-weight:590;margin-bottom:22px}
-.design h2{font-size:clamp(46px,5.4vw,106px);text-wrap:initial}
-.design p{max-width:39ch;margin:20px 0 36px;color:#42423f;font-size:clamp(17px,1.35vw,23px)}
-.design input{font-size:clamp(23px,2.5vw,50px);letter-spacing:-.055em;font-weight:590;line-height:1.1}
-.design .export-note:empty{display:none}
-.styles,.downloads{gap:10px;flex-wrap:wrap;margin-top:26px}
-.styles button{display:flex;gap:9px;align-items:center;padding:10px 17px 10px 12px;border:1px solid #ccc;border-radius:50px;font-size:15px;font-weight:530}
-.styles button:before{content:'';width:21px;height:21px;border-radius:50%;background:linear-gradient(45deg,var(--paper) 50%,var(--ink-sample) 50%);transition:transform .4s}
-.styles button[aria-pressed=true]{border-color:#111;background:white}
-.styles button:hover:before{transform:rotate(180deg)}
-.downloads{gap:21px;margin-top:36px}
-.downloads button:last-child{font-weight:550;font-size:15px;text-decoration:underline;text-underline-offset:5px}
-.proof{aspect-ratio:1 / 1.14;background:linear-gradient(130deg,#e1dfda 8%,#cac9c2 72%,#d9d8d0);display:grid;place-items:center;perspective:850px}
-.proof svg{display:block;width:75%;height:auto;transform:rotate(-4deg);box-shadow:1px 1px 3px #221a1166,6px 10px 16px -6px #221a1159,14px 30px 34px -16px #20191250}
 .next-work{margin-top:7vw;display:grid;grid-template-columns:1.5fr 1fr;align-items:center;padding-top:6vw;border-top:1px solid var(--line);gap:5vw}
 .next-work h2 .arrow{display:inline-block;vertical-align:-.04em;width:.8em;height:.8em}
 .next-work h2{font-size:clamp(36px,5.4vw,95px)}
@@ -434,17 +418,6 @@ a>.arrow:not(.btn .arrow,.card .arrow),.down .arrow{display:inline-block;vertica
 .next-work:hover .print{transform:rotate(0) scale(1.09)}
 .next-work:hover .arrow{color:var(--orange);transform:translate(6px,-6px)}
 @media(max-width:760px){
- .maker{grid-template-columns:100%;gap:30px}
- .design{display:contents}
- .design>small{display:none}
- .design p,.styles,.downloads{margin:0}
- .proof{grid-row:3;max-height:44svh;justify-self:center;max-width:100%;width:min(100%,38svh)}
- .maker label{margin-bottom:-22px}
- .styles{gap:6px}
- .styles button{padding:10px 11px;gap:6px;font-size:14px}
- .styles button:before{width:16px;height:16px}
- .downloads{gap:14px}
- .downloads .btn{padding:1em 1.2em;gap:.55em}
  .next-work{grid-template-columns:1fr;padding-top:50px}
 }
 
@@ -506,7 +479,6 @@ a>.arrow:not(.btn .arrow,.card .arrow),.down .arrow{display:inline-block;vertica
  @keyframes popup{from{opacity:0;scale:.945;translate:0 24px}}
  .arrive{animation:rise .76s var(--stagger,0ms) cubic-bezier(.17,.76,.17,1) backwards}
  @keyframes rise{from{translate:0 32px;opacity:.15}}
- .arrive:focus-within{animation:none}
  .btn{transition:background .3s,color .3s,scale .3s}
  .btn:hover{scale:1.035}
  .btn:active{scale:.97}

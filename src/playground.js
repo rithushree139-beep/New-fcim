@@ -1,4 +1,3 @@
-import {artwork} from './editions.js'
 
 export function startShelf(reduced){
  const shelf=document.querySelector('.shelf')
@@ -58,76 +57,5 @@ export function startShelf(reduced){
      if(pos===0)link.click()
      else show(index+pos)
    }
- }
-}
-
-export function setupPoster(reduced){
- const proof=document.querySelector('.proof')
- const title=document.querySelector('#headline')
- const choices=[...document.querySelectorAll('.styles button')]
- const note=document.querySelector('.export-note')
- let visible=false,svg
- function motion(){
-   if(!visible||reduced.matches||document.hidden)svg.pauseAnimations()
-   else svg.unpauseAnimations()
- }
- function typeset(){
-   const label=svg.querySelector('.inscription')
-   label.textContent=title.value.trim()||title.placeholder
-   label.setAttribute('font-size',96)
-   const length=label.getComputedTextLength()
-   if(length>536)label.setAttribute('font-size',96*536/length)
-   note.textContent=''
- }
- function select(i){
-   proof.innerHTML=artwork(i)
-   svg=proof.querySelector('svg')
-   choices.forEach((b,k)=>b.ariaPressed=String(k===i))
-   typeset()
-   motion()
-   if(!reduced.matches)svg.animate([{transform:'rotateY(48deg) rotateZ(5deg)',opacity:.3},{transform:'rotateY(0) rotateZ(-4deg)',opacity:1}],{duration:530,easing:'cubic-bezier(.16,.8,.22,1)'})
- }
- choices.forEach((b,i)=>b.onclick=()=>select(i))
- title.oninput=typeset
- select(0)
- reduced.addEventListener('change',motion)
- document.addEventListener('visibilitychange',motion)
- new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;motion()}).observe(proof)
-
- function file(still){
-   const copy=svg.cloneNode(true)
-   if(still){
-     const rotations=svg.querySelector('.wheel').transform.animVal
-     const angle=rotations.numberOfItems?rotations.getItem(0).angle:0
-     copy.querySelector('.wheel').setAttribute('transform','rotate('+angle+')')
-     copy.querySelector('animateTransform').remove()
-   }
-   return new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml;charset=utf-8'})
- }
- function save(blob,ext){
-   const url=URL.createObjectURL(blob)
-   const a=document.createElement('a')
-   a.href=url
-   a.download='flying-colours-poster.'+ext
-   a.click()
-   setTimeout(()=>URL.revokeObjectURL(url),30000)
- }
- document.querySelector('#save-motion').onclick=()=>save(file(false),'svg')
- document.querySelector('#save-still').onclick=async()=>{
-   let url
-   try{
-     url=URL.createObjectURL(file(true))
-     const image=new Image()
-     image.src=url
-     await image.decode()
-     const canvas=document.createElement('canvas')
-     canvas.width=1800
-     canvas.height=2250
-     canvas.getContext('2d').drawImage(image,0,0,1800,2250)
-     const png=await new Promise(resolve=>canvas.toBlob(resolve))
-     if(!png)throw Error()
-     save(png,'png')
-   }catch{note.textContent='Couldn’t save the PNG. Try the SVG version.'}
-   finally{if(url)URL.revokeObjectURL(url)}
  }
 }
