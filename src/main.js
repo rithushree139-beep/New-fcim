@@ -1,9 +1,11 @@
+import {reduced} from './motion.js'
+import {startShelf,setupPoster} from './playground.js'
 import {gallery} from './gallery.js'
 import {flyIn} from './entrance.js'
 import {controls} from './controls.js'
 const $=s=>document.querySelector(s)
 const all=s=>[...document.querySelectorAll(s)]
-const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+if($('#play')){startShelf(reduced);setupPoster(reduced)}
 gallery(reduced)
 const menu=$('#menu')
 function toggleMenu(open){
@@ -18,7 +20,13 @@ document.addEventListener('keydown',e=>{
 matchMedia('(min-width:1051px)').onchange=()=>toggleMenu(false)
 
 if($('#play')){
- flyIn($('.logo img'),reduced)
+ const brand=$('.logo')
+ flyIn(brand.querySelector('img'),reduced)
+ brand.addEventListener('click',event=>{
+   if(reduced.matches||window.scrollY>2||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+   event.preventDefault()
+   if(!$('.entrance'))flyIn(brand.querySelector('img'),reduced)
+ })
  const dialog=$('#reel'),video=$('video')
  $('#play').onclick=()=>{
    dialog.showModal()

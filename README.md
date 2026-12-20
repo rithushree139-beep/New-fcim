@@ -46,3 +46,9 @@ The public references at https://fcim.in/ and https://flying-colours-universe.ve
 ## Butterfly entrance
 
 On the homepage, the butterfly follows a curved path from the right edge to the original header mark. The flight lasts 2.7 seconds on desktop and 2.15 seconds on compact screens. The wing paths and timing are in `src/entrance.js`. The full static logo is restored when the flight ends, on user input, or when the viewport changes. Reduced motion skips the flight. No animation service or external artwork is required.
+
+## Motion and poster studio
+
+Select the waveform in the header or footer to pause decorative motion across pages. The site remembers this setting in local storage and respects the device's reduced motion preference. Select the logo at the top of the homepage to replay the butterfly. Desktop browsers with cross-document view transitions animate navigation. Touch devices use lighter in-page entrances.
+
+The home print shelf supports keyboard arrows, swipe, drag and selection of adjacent covers. The PDF opens on demand. The poster studio uses SVG shapes and live text, with a downloadable animated SVG and an 1800 × 2250 PNG. Headline editing and export happen in the browser. Edit src/editions.js for the shapes, palettes and shelf order, src/playground.js for the interactions and src/motion.js for the site-wide motion controls.

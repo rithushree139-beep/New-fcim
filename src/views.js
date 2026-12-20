@@ -1,3 +1,4 @@
+import {emblem,posterMaker,rack} from './editions.js'
 import {artboard} from './artwork.js'
 import content from './content.js'
 const {projects,pdfs,services,reviews,clients,roles,legal,studio,storyNotes,values}=content
@@ -12,10 +13,11 @@ const logo='<a class="logo" href="/" aria-label="Flying Colours home"><img src="
 const dot='<span class="dot">.</span>'
 const quote=(path='/quote',text='Get a quote')=>`<a class="btn" href="${path}">${text} ${arrow}</a>`
 const nav=[['Work','/work'],['About','/about'],['Services','/services'],['Testimonials','/testimonials'],['Careers','/careers'],['Contact','/contact']]
+const motionButton='<button class="motion-switch" aria-label="Pause animations" title="Pause animations" type="button"><i></i><i></i><i></i><i></i><i></i></button>'
 function header(path){
  const links=nav.map(([name,url])=>`<a href="${url}" ${(path.startsWith(url)||(url==='/work'&&path==='/portfolio'))?'aria-current="page"':''}>${name}</a>`).join('')
- return `<a class="skip" href="#main">Skip to content</a>
- <header id="top"><div class="wrap bar">${logo}<nav aria-label="Main">${links}</nav>${quote()}<button id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><i></i><i></i></button></div>
+ return `<div class="reading-line" aria-hidden="true"></div><a class="skip" href="#main">Skip to content</a>
+ <header id="top"><div class="wrap bar">${logo}<nav aria-label="Main">${links}</nav><div class="head-tools">${motionButton}${quote()}</div><button id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><i></i><i></i></button></div>
  <nav id="navigation" aria-label="Mobile" hidden>${links}${quote()}<small>Thalassery · Kerala &nbsp; ${phone}</small></nav></header>`
 }
 function footer(){
@@ -27,13 +29,13 @@ function footer(){
  <div><p>${address}</p>${phone}${mobile}${email}${whatsapp}</div>
  <div><a href="https://www.instagram.com/fcim_designs">Instagram ↗</a><a href="https://www.facebook.com/share/1P6yVKcBL2/">Facebook ↗</a><a href="https://www.linkedin.com/in/flying-colours-350a0846">LinkedIn ↗</a></div>
  </div>
- <div class="footnote"><span>© ${new Date().getFullYear()} ${firm}. All rights reserved.</span><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="#top">Back to top ↑</a></div>
+ <div class="footnote"><span>© ${new Date().getFullYear()} ${firm}. All rights reserved.</span><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a><a href="#top">Back to top ↑</a>${motionButton}</div>
  </div></footer>`
 }
 function hero(){
  return `<section class="hero wrap">
  <div class="pitch">
- <h1>Make <br>noise${dot}</h1>
+ <h1><span class="line">Make</span> <br><span class="line">noise${dot}</span></h1>
  <p>A creative studio in Thalassery, Kerala. We build brands, run ad campaigns and design websites for businesses worldwide.</p>
  <button class="play" id="play"><span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 3.2Q5 2 6.3 2.8L17 9.2Q18.2 10 17 10.8L6.3 17.2Q5 18 5 16.8Z" fill="currentColor"/></svg></span>Play showreel<small>00:20</small></button>
  </div>
@@ -56,9 +58,9 @@ function hero(){
  <dialog id="reel" aria-label="Flying Colours showreel"><button class="close" aria-label="Close showreel">×</button><video playsinline controls preload="none" aria-describedby="transcript" src="/reel.mp4"></video><p id="transcript" class="sr">Instrumental soundtrack. Flying Colours presents posters for Refresh Cycles and Vedha, Phoenix Dates flyers, a Riyadh Villas brochure, and packaging for Advi.</p></dialog>
  </section>`
 }
-const cards=(list,archive=false,featured=false)=>`<div class="cards ${archive?'archive':''}">${list.map((p,i)=>`<a ${featured&&i>2?'hidden':''} class="card" data-type="${p.category}" href="/work/${p.slug}">${artboard(p.slug)}<h3>${p.title} ${arrow}</h3><small>${p.category}</small>${archive?`<p>${p.desc}</p>`:''}</a>`).join('')}</div>`
+const cards=(list,archive=false,featured=false)=>`<div class="cards ${archive?'archive':''}">${list.map((p,i)=>`<a ${featured&&i>2?'hidden':''} class="card" style="view-transition-name:art-${p.slug}" data-type="${p.category}" href="/work/${p.slug}">${artboard(p.slug)}<h3>${p.title} ${arrow}</h3><small>${p.category}</small>${archive?`<p>${p.desc}</p>`:''}</a>`).join('')}</div>`
 const stats=`<dl class="stats">${[['15','Years of experience'],['2,500','Projects completed'],['1,000','Happy clients'],['15','Countries served']].map(([n,t])=>`<div><dt>${t}</dt><dd>${n}<span>+</span></dd></div>`).join('')}</dl>`
-const serviceList=(full=false)=>services.map(([title,text,items,description],i)=>`<details id="service-${i+1}"><summary><small>0${i+1}</small>${title}</summary><div><p>${text}</p>${full?`<p>${description}</p><h3>What we deliver</h3>`:''}<ul>${items.map(item=>`<li>${item}</li>`).join('')}</ul>${quote('/quote?service='+encodeURIComponent(title),'Request a quote')}</div></details>`).join('')
+const serviceList=(full=false)=>services.map(([title,text,items,description],i)=>`<details id="service-${i+1}"><summary><small>0${i+1}</small>${title}${emblem(i%3)}</summary><div><p>${text}</p>${full?`<p>${description}</p><h3>What we deliver</h3>`:''}<ul>${items.map(item=>`<li>${item}</li>`).join('')}</ul>${quote('/quote?service='+encodeURIComponent(title),'Request a quote')}</div></details>`).join('')
 const review=([text,by],hidden=false)=>`<figure ${hidden?'hidden':''}><div aria-label="5 out of 5 stars">★★★★★</div><blockquote>${text}</blockquote><figcaption>${by}</figcaption></figure>`
 function clientCarousel(){
  const slides=[reviews[4],...reviews.slice(0,4),reviews[5]]
@@ -73,10 +75,12 @@ function clientCarousel(){
 const categoryButtons=(list,label)=>`<div class="categories" role="group" aria-label="${label}">${['All',...new Set(list.map(p=>p.category))].map((type,i)=>`<button aria-pressed="${i===0}">${type}</button>`).join('')}</div>`
 function home(){
  return hero()+`<section id="work" class="block wrap"><div class="between"><h2>Selected work${dot}</h2>${quote('/work','View all work')}</div>${categoryButtons(projects,'Featured project categories')}${cards(projects,false,true)}<a class="more-work" href="/work">Explore all 19 projects →</a></section>
+ ${rack(arrow,dot,pdfs)}
  <section class="wrap block story origin"><div><small>${firm}</small><h2>Born on the Malabar coast. Built for the world${dot}</h2></div><div>
  <p>Flying Colours is a brand building and advertising studio in Thalassery, Kerala. We help businesses reach new customers and keep the ones who already know them.</p>
  <p>A contractor in Riyadh needs a company profile for a client meeting. A food brand in Kerala needs a label a shopper can recognise across the aisle. We start with that moment and design around it.</p>${quote('/about','Read our story')}</div></section>
  <section class="wrap block"><div class="between"><h2>Our services${dot}</h2>${quote('/services','Explore services')}</div>${serviceList()}</section>
+ ${posterMaker(arrow,dot)}
  <section class="wrap block clients"><div class="between"><a href="/about#clients">Our clients ↗</a><button id="pause">Pause</button></div><div class="ticker"><div>${clients.map(n=>`<span>${n}</span>`).join('')}</div></div>${stats}</section>
  ${clientCarousel()}
  <dialog id="quick-quote" aria-labelledby="quick-title">
@@ -85,7 +89,7 @@ function home(){
  ${quoteForm()}
  <a href="/quote">Open the full quote page ↗</a></dialog>`
 }
-const intro=(kicker,title,p='')=>`<div class="intro"><small>${kicker}</small><h1>${title}${dot}</h1>${p?`<p>${p}</p>`:''}</div>`
+const intro=(kicker,title,p='')=>`<div class="intro">${emblem(title.length%3)}<small>${kicker}</small><h1>${title}${dot}</h1>${p?`<p>${p}</p>`:''}</div>`
 function work(){
  return intro('Portfolio','Selected work','From a rice flour packet in Kerala to a contractor’s profile in Saudi Arabia. Explore our projects or browse the print archive.')+
  `<div class="between filters"><input type="search" id="find" aria-label="Search projects" placeholder="Search projects"><a href="#print">Open PDF library ↓</a></div>${categoryButtons(projects,'Filter projects')}<p id="count" role="status">19 projects</p>${cards(projects,true)}
@@ -97,7 +101,7 @@ function project(p){
  const related={Web:2,'UI/UX':3,Packaging:4,Labels:4,Brochures:4}
  const service=services[related[p.category]??0][0]
  return intro('<a href="/work">← All work</a> &nbsp; / &nbsp; '+p.category,p.title,p.desc)+
- `<a class="full" href="${p.image}" target="_blank" rel="noopener"><img src="${p.image}" alt="${p.title} artwork"><span>Inspect artwork ↗</span></a>
+ `<a class="full" style="view-transition-name:art-${p.slug}" href="${p.image}" target="_blank" rel="noopener"><img src="${p.image}" alt="${p.title} artwork"><span>Inspect artwork ↗</span></a>
  <dialog id="art-view" aria-labelledby="art-name"><div class="reader-toolbar">
  <h3 id="art-name">${p.title}</h3><button data-zoom aria-pressed="false">Zoom in</button>
  <a href="${p.image}" target="_blank" rel="noopener">Original ↗</a>
@@ -107,7 +111,7 @@ function project(p){
  ${p.brochure?`<a href="/brochure/${p.brochure}" target="_blank" rel="noopener">Read the company profile (PDF) ↗</a>`:''}</div>
  ${['challenge','approach','outcome'].map(key=>p[key]?`<div class="copy"><h3>The ${key}</h3><p>${p[key]}</p></div>`:'').join('')}
  <div class="project-invite">${quote('/quote?service='+encodeURIComponent(service)+'&amp;project='+encodeURIComponent(p.title),'Start a similar project')}</div>
- <div class="block between"><h2>Next project${dot}</h2>${quote('/work/'+next.slug,next.title)}</div>`
+ <a class="next-work" href="/work/${next.slug}"><div><small>Next project</small><h2>${next.title} ${arrow}</h2></div>${artboard(next.slug)}</a>`
 }
 function about(){
  return intro('The studio',firm,'Our studio in Thalassery, Kerala helps startups and established businesses build a recognisable identity, find customers and grow through design, advertising and digital experiences.')+

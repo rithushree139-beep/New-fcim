@@ -36,3 +36,13 @@ for(const slug of Object.keys(routes).filter(path=>path.startsWith('/work/'))){
  assert(html.includes('id="art-view"') && html.includes('data-zoom'),slug)
  assert(html.includes('project='),slug)
 }
+const home=readFileSync('dist/index.html','utf8')
+assert.equal(home.match(/class="book"/g).length,content.pdfs.length)
+for(const [file] of content.pdfs)assert(home.includes('data-file="'+file+'"'))
+for(const control of ['headline','save-still','save-motion'])assert(home.includes('id="'+control+'"'))
+for(const path of Object.keys(routes)){
+ const html=readFileSync('dist'+(path==='/'?'/index':path)+'.html','utf8')
+ assert.equal(html.match(/class="motion-switch"/g)?.length,2)
+ if(path!=='/')assert(html.includes('class="emblem shape-'),path)
+}
+console.log('Verified the print shelf, poster controls and motion settings across all routes.')
