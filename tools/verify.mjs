@@ -30,7 +30,7 @@ for(const file of ['index','work','portfolio','about','testimonials','services',
 }
 assert.equal(readFileSync('dist/index.html','utf8').match(/data-slide="/g).length,6)
 assert.equal(readFileSync('dist/work.html','utf8').match(/class="preview-print"/g).length,19)
-assert.equal(readFileSync('dist/work.html','utf8').match(/class="mount"/g).length,19)
+assert.equal(readFileSync('dist/work.html','utf8').match(/class="card" data-type/g).length,19)
 for(const slug of Object.keys(routes).filter(path=>path.startsWith('/work/'))){
  const html=readFileSync('dist'+slug+'.html','utf8')
  assert(html.includes('id="art-view"') && html.includes('data-zoom'),slug)
@@ -43,6 +43,14 @@ for(const control of ['headline','save-still','save-motion'])assert(home.include
 for(const path of Object.keys(routes)){
  const html=readFileSync('dist'+(path==='/'?'/index':path)+'.html','utf8')
  assert.equal(html.match(/class="motion-switch"/g)?.length,2)
- if(path!=='/')assert(html.includes('class="emblem shape-'),path)
+ assert(!html.includes('class="emblem')&&html.includes('class="curtain"'),path)
 }
 console.log('Verified the print shelf, poster controls and motion settings across all routes.')
+const servicesPage=readFileSync('dist/services.html','utf8')
+for(let i=1;i<=content.services.length;i++){
+ assert(servicesPage.includes('href="#service-'+i+'"'))
+ assert(servicesPage.includes('id="service-'+i+'"'))
+}
+for(const [page,element] of Object.entries({careers:'hanging',testimonials:'voices',quote:'slip',contact:'postcard',work:'pinboard',about:'identity',privacy:'policy',terms:'policy'})){
+ assert(readFileSync('dist/'+page+'.html','utf8').includes('class="'+element+'"'),page)
+}

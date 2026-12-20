@@ -53,20 +53,11 @@ const seen=new IntersectionObserver(entries=>{
 },{threshold:0,rootMargin:'0px 0px -4%'})
 document.querySelectorAll(selector).forEach(n=>seen.observe(n))
 
-// Point the 3D emblem toward the cursor. The outer SVG and inner artwork
-// rotate independently, so keyboard and touch users still see the artwork.
-const symbol=document.querySelector('.intro .emblem')
-if(symbol&&matchMedia('(pointer:fine)').matches){
- document.addEventListener('pointermove',e=>{
-   if(reduced.matches||scrollY>innerHeight)return
-   symbol.style.transform='perspective(660px) rotateY('+((e.clientX/innerWidth-.5)*57)+'deg) rotateX('+((.5-e.clientY/innerHeight)*42)+'deg)'
- })
-}
 // Keep decorative motion dormant off screen or while a dialog is open.
 const inView=new IntersectionObserver(entries=>{
  for(const entry of entries)entry.target.classList.toggle('dormant',!entry.isIntersecting)
 })
-document.querySelectorAll('.stage, .hero-base, .pitch, .intro, .motion-switch, .ticker').forEach(el=>inView.observe(el))
+document.querySelectorAll('.stage, .hero-base, .pitch, .intro, .scene, .motion-switch, .ticker').forEach(el=>inView.observe(el))
 const product=document.querySelector('.product')
 if(product){
  for(const button of document.querySelectorAll('[data-finish]')){

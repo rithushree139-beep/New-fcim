@@ -6,6 +6,16 @@
 <meta name="theme-color" content="#f8f8f6">
 <link rel="icon" href="/favicon.svg">
 <link rel="preload" as="font" href="/inter.woff2" type="font/woff2" crossorigin>
+<script>
+try {
+ const destination = sessionStorage.getItem('fcim-next')
+ sessionStorage.removeItem('fcim-next')
+ if (destination === location.pathname + location.search &&
+     localStorage.getItem('fcim-pause') !== 'yes' &&
+     !matchMedia('(prefers-reduced-motion:reduce)').matches)
+   document.documentElement.classList.add('entering')
+} catch {}
+</script>
 <link rel="stylesheet" href="/src/site.css">
 <!--page-meta-->
 <script type="module" src="/src/main.js"></script>

@@ -114,7 +114,7 @@ figcaption{font-weight:560}
 .reviews figure{border-top:1px solid var(--line);padding:24px 4vw 0 0}
 .inner .intro{margin-bottom:clamp(44px,6vw,96px)}
 .intro small,.story small,#print>small{display:block;font-weight:590;color:#454541;margin-bottom:28px}
-.intro small:before,.story small:before,#print>small:before{content:'';display:inline-block;margin-right:10px;background:var(--orange);width:9px;height:9px;border-radius:100%}
+.story small:before,#print>small:before{content:'';display:inline-block;margin-right:10px;background:var(--orange);width:9px;height:9px;border-radius:100%}
 .intro h1{font-size:clamp(60px,8.3vw,172px);line-height:.98;letter-spacing:-.078em;margin-left:-.045em;overflow-wrap:anywhere}
 .intro p{font-size:clamp(20px,1.86vw,35px);line-height:1.45;max-width:49ch;margin-top:30px;color:#42423f;letter-spacing:-.035em}
 .inner .block:last-child{padding-bottom:0;margin:6vw 0 0}
@@ -456,13 +456,6 @@ a>.arrow:not(.btn .arrow,.card .arrow),.down .arrow{display:inline-block;vertica
 .motion-switch i:nth-child(1),.motion-switch i:nth-child(5){height:7px}
 .motion-switch i:nth-child(2),.motion-switch i:nth-child(4){height:14px}
 .still .motion-switch i{height:2px}
-.intro{position:relative;padding-right:24%;min-height:min(20vw,330px)}
-.intro .emblem{position:absolute;right:1%;width:20%;top:50%;translate:0 -50%;transition:transform .9s cubic-bezier(.21,.65,.18,1)}
-.emblem{color:var(--orange)}
-.emblem.shape-1{color:#2849ee}
-.emblem.shape-2{color:#ff481b}
-summary .emblem{width:1.25em;margin-left:auto}
-summary:after{margin-left:0}
 @media(max-width:1050px){
  .head-tools{margin-right:12px}
 }
@@ -470,10 +463,8 @@ summary:after{margin-left:0}
  .head-tools{gap:4px;margin-right:5px}
  .head-tools .btn{margin-right:0;white-space:nowrap}
  .intro{padding-right:0}
- .intro .emblem{top:10px;right:0;width:clamp(54px,14vw,76px)}
  .intro small{max-width:76%;margin-bottom:42px}
  .next-work h2{overflow-wrap:anywhere}
- summary .emblem{width:1.14em}
  summary{font-size:clamp(22px,5.6vw,32px)}
 }
 @media(max-width:445px) and (min-width:371px){
@@ -482,12 +473,6 @@ summary:after{margin-left:0}
  .head-tools{gap:2px}
 }
 @media(prefers-reduced-motion:no-preference){
- @media(hover:hover) and (pointer:fine){@view-transition{navigation:auto}}
- ::view-transition-old(root){animation:page-out .22s both}
- ::view-transition-new(root){animation:page-in .46s cubic-bezier(.2,.8,.2,1) both}
- ::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.22,.72,.18,1)}
- @keyframes page-out{to{opacity:0;translate:0 -18px}}
- @keyframes page-in{from{opacity:0;translate:0 24px}}
  @keyframes equalize{to{scale:1 .28}}
  .motion-switch i{animation:equalize .69s ease-in-out infinite alternate}
  .motion-switch i:nth-child(2){animation-delay:-.35s}
@@ -515,12 +500,6 @@ summary:after{margin-left:0}
  .play span{position:relative}
  .play span:after{content:'';position:absolute;inset:0;border:1px solid var(--accent,var(--orange));border-radius:50%;animation:ping 2.9s 1.6s ease-out infinite}
  @keyframes ping{0%{scale:1;opacity:.85}50%,100%{scale:1.46;opacity:0}}
- .intro .emblem>g,summary:is(:hover,:focus-visible) .emblem>g,details[open] .emblem>g{animation:wheel 28s linear infinite}
- @keyframes wheel{to{transform:rotate(360deg)}}
- .intro .emblem{animation:unfold .95s cubic-bezier(.2,.87,.28,1.1) backwards}
- @keyframes unfold{from{scale:.4;rotate:-75deg;opacity:0}}
- summary .emblem{transition:scale .4s,rotate .7s}
- summary:is(:hover,:focus-visible) .emblem,details[open] .emblem{scale:1.22;rotate:70deg}
  summary:after{transition:rotate .4s}
  details[open] summary:after{rotate:180deg}
  dialog[open]{animation:popup .38s cubic-bezier(.2,.85,.19,1)}
@@ -545,7 +524,7 @@ summary:after{margin-left:0}
  @supports(animation-timeline:scroll()){
   .reading-line{position:fixed;top:0;left:0;z-index:7;height:3px;width:100%;background:var(--orange);transform-origin:left;animation:reading linear both;animation-timeline:scroll()}
   @keyframes reading{from{scale:0 1}to{scale:1}}
-  .stage,.full img,.story img{animation:depth linear both;animation-timeline:view();animation-range:exit 0% exit 95%}
+  .stage,.story img{animation:depth linear both;animation-timeline:view();animation-range:exit 0% exit 95%}
   @keyframes depth{to{translate:0 9%;rotate:-5deg;scale:.85}}
   .shelf .book{animation:fan linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
   @keyframes fan{from{rotate:calc(-10deg * var(--side));translate:0 46%;scale:.72}}
@@ -553,5 +532,19 @@ summary:after{margin-left:0}
 }
 .still *:not(.ticker div),.still *:before,.still *:after{animation:none!important;transition:none!important}
 .still .reading-line{display:none}
-.still::view-transition-group(*),.still::view-transition-old(*),.still::view-transition-new(*){animation:none!important}
-.dormant *:not(.stage),.dormant *:after,body:has(dialog[open]) :is(.product,.play span:after,.shadow,.ticker div,.intro .emblem>g){animation-play-state:paused}
+.dormant *:not(.stage),.dormant *:after,body:has(dialog[open]) :is(.product,.play span:after,.shadow,.ticker div){animation-play-state:paused}
+
+/* Two layers travel together across the page boundary. */
+.curtain{display:none}
+@media(prefers-reduced-motion:no-preference){
+ :is(.departing,.entering) .curtain{
+  display:grid;place-items:center;position:fixed;inset:-1px;z-index:999;
+  background:#111;box-shadow:0 -9vh var(--orange),0 9vh var(--orange);
+  animation:curtain-close .4s cubic-bezier(.76,0,.24,1) both
+ }
+ .entering .curtain{animation:curtain-up .51s cubic-bezier(.76,0,.24,1) both}
+ .curtain img{width:clamp(184px,23vw,385px)}
+ .entering .intro :is(h1,small,p),.entering .pitch .line{animation-delay:.22s}
+ @keyframes curtain-close{from{transform:translateY(111%)}to{transform:translateY(0)}}
+ @keyframes curtain-up{from{transform:translateY(0)}to{transform:translateY(-111%)}}
+}

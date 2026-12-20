@@ -1,3 +1,6 @@
+import {curtain} from './curtain.js'
+import {inside} from './inside.js'
+import "./inside.css"
 import {reduced} from './motion.js'
 import {startShelf,setupPoster} from './playground.js'
 import {gallery} from './gallery.js'
@@ -223,3 +226,6 @@ if(quickQuote){
    if(e.target===quickQuote&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))quickQuote.close()
  })
 }
+
+curtain(reduced)
+if(document.querySelector('.inner'))inside(reduced)

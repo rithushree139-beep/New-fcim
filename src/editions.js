@@ -32,7 +32,7 @@ export function posterMaker(arrow,dot){
  </section>`
 }
 
-// Paths are also used by the graphic that accompanies the inner page titles.
+// Vector artwork for the downloadable posters.
 function pattern(style){
  const forms=[]
  if(style===1){
@@ -50,9 +50,6 @@ function pattern(style){
    }
  }
  return forms.join('')
-}
-export function emblem(n){
- return `<svg class="emblem shape-${n}" viewBox="-235 -235 470 470" aria-hidden="true"><g>${pattern(n)}</g></svg>`
 }
 export function artwork(style){
  const [name,bg,fg]=palettes[style]
