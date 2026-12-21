@@ -1,3 +1,5 @@
+import {activate} from './activate.js'
+import './palette.css'
 import {explore} from './explore.js'
 import {curtain} from './curtain.js'
 import {inside} from './inside.js'
@@ -59,6 +61,7 @@ if($('#play')){
  const color=()=>selected().style.getPropertyValue('--swatch')
  for(const b of swatches)b.onclick=()=>{
    swatches.forEach(s=>s.ariaPressed=String(s===b))
+   $('.hero').dataset.finishName=b.dataset.finish
    poster.srcset='/'+b.dataset.finish+'-sm.webp 800w, /'+b.dataset.finish+'.webp 1650w'
    poster.src='/'+b.dataset.finish+'.webp'
    poster.alt='Chrome FCIM megaphone with a '+b.ariaLabel.toLowerCase()+' horn'
@@ -192,22 +195,6 @@ if($('#work')){
  })
 }
 
-const reader=$('#reader')
-if(reader){
- const frame=reader.querySelector('iframe')
- for(const button of all('.preview-print')){
-   button.onclick=()=>{
-     const source=button.previousElementSibling
-     $('#doc-name').textContent=source.querySelector('h3').textContent.trim()
-     reader.querySelector('a').href=source.href
-     frame.src=source.href
-     reader.showModal()
-   }
- }
- reader.querySelector('.close').onclick=()=>reader.close()
- reader.addEventListener('close',()=>frame.removeAttribute('src'))
-}
-
 const quickQuote=$('#quick-quote')
 if(quickQuote){
  const openers=all('header a[href="/quote"],footer a[href="/quote"]')
@@ -231,3 +218,5 @@ if(quickQuote){
 
 curtain(reduced)
 if(document.querySelector('.inner')){inside(reduced);explore()}
+
+activate(reduced)

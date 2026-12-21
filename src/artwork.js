@@ -1,6 +1,6 @@
 // Original artboard bounds in the small portfolio scans. The full files remain untouched.
 // Each coloured surface is lit from the top left, like paper in a photography studio.
-const editions = {
+export const editions = {
   'phoenix-dates':      [28,57,904,593,'#c17e64', -5],
   'refresh-cycles':     [27,60,910,558,'#fac335', 4],
   'riyadh-villas':      [110,42,740,600,'#8eb9da',-5],

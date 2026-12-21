@@ -73,7 +73,7 @@
 .inner details p,.inner details .btn{grid-column:1}
 .inner details h3,.inner details ul{grid-column:2;grid-row:1}
 .inner details ul{padding-top:2.25em;grid-row:1/4}
-.inner details[open]{background:#f0f0ec;padding-inline:2vw}
+
 .inner summary:after{margin-left:auto}
 
 /* Careers pass */

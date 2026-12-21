@@ -66,3 +66,23 @@ for(const p of content.projects){
 }
 assert.equal(servicesPage.match(/data-mix="/g).length,6)
 console.log('Verified the design studio, 19 project palettes and bookmarks, and six service choices.')
+let pages=0
+for(const [i,[,,,length]] of content.pdfs.entries()){
+ for(let n=1;n<=Number(length);n++){
+   const file='dist/pages/b'+i+'-'+n+'.jpg'
+   const image=readFileSync(file)
+   assert(image.length>4 && image.readUInt16BE(0)===0xffd8 && image.readUInt16BE(image.length-2)===0xffd9,file)
+   pages++
+ }
+}
+for(const slug of Object.keys(routes)){
+ const file='dist'+(slug==='/'?'/index':slug)+'.html'
+ const html=readFileSync(file,'utf8')
+ assert(html.includes('class="save-coast"')&&html.includes('class="coast-mode"'),slug)
+ if(slug.startsWith('/work/')){
+   assert.equal(html.match(/data-plate="/g)?.length,4,slug)
+   assert(html.includes('class="btn save-print"'),slug)
+ }
+}
+assert(catalogue.includes('id="reader"')&&catalogue.includes('id="find-book"'))
+console.log('Verified '+pages+' reader images, ink controls and interactive footers.')

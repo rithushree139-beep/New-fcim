@@ -65,3 +65,11 @@ The design research used the public galleries at MotionSites, Header Design, Sce
 The poster studio lives at /#studio. Edit src/atelier.js for the SVG designs and src/poster.js for live controls, mirrored drawing and flat SVG/PNG export. The box is a six-sided CSS 3D mockup. Its faces use the same artwork and headline as the flat design. The studio keeps up to 25 strokes in the current page and supports undo, clear and reset. The speed slider controls the animated SVG independently of the on-site motion preference.
 
 The colour studies in src/collections.js are hand-picked visual interpretations of each project. They are not official brand colour standards. Each link sends five hex values to the poster studio. Moodboards store project slugs locally, with a PNG export generated entirely on device. Only project titles or the selected service indices travel to the quote page, where visitors can edit the message before sending it. The Vedha walkthrough is an editorial interpretation of the designs in the portfolio.
+
+## Colour, print and reading
+
+The homepage coast changes with the light selector. Each footer contains a wave study with pointer and arrow key controls. The wallpaper button renders a 1920 × 1080 PNG locally. The quote, contact and application forms also support local text previews and downloads. Previewing a draft does not send it.
+
+Every project has an interactive ink study at #ink. The four layers in src/press.js are a screen simulation derived from an RGB image. The exported PNG is for exploration and does not provide a colour-calibrated press proof.
+
+The reader at /work#print uses JPEG previews in public/pages. It loads the selected page on demand and keeps the original PDF link. After changing a brochure, check the page count in src/content.js, remove the corresponding b{index}-*.jpg files and run `node tools/print-previews.mjs` with Poppler's pdftoppm installed. If the order changes, regenerate all previews. Run `npm run build && node tools/verify.mjs` before publishing.

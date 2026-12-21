@@ -57,7 +57,7 @@ document.querySelectorAll(selector).forEach(n=>seen.observe(n))
 const inView=new IntersectionObserver(entries=>{
  for(const entry of entries)entry.target.classList.toggle('dormant',!entry.isIntersecting)
 })
-document.querySelectorAll('.stage, .hero-base, .pitch, .intro, .scene, .motion-switch, .ticker').forEach(el=>inView.observe(el))
+document.querySelectorAll('.stage, .hero-base, .pitch, .intro, .origin, .scene, .motion-switch, .ticker').forEach(el=>inView.observe(el))
 const product=document.querySelector('.product')
 if(product){
  for(const button of document.querySelectorAll('[data-finish]')){
