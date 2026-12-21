@@ -86,3 +86,37 @@ for(const slug of Object.keys(routes)){
 }
 assert(catalogue.includes('id="reader"')&&catalogue.includes('id="find-book"'))
 console.log('Verified '+pages+' reader images, ink controls and interactive footers.')
+
+// Search metadata is served in the static HTML, including when JavaScript is disabled.
+const readPage=path=>readFileSync('dist'+(path==='/'?'/index':path)+'.html','utf8')
+const sitemap=readFileSync('dist/sitemap.xml','utf8')
+const listed=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])
+const origin=new URL(listed[0]).origin
+assert(readFileSync('dist/robots.txt','utf8').includes('Sitemap: '+origin+'/sitemap.xml'))
+const titles=new Set(),descriptions=new Set(),urls=new Set()
+for(const path of Object.keys(routes)){
+ const html=readPage(path)
+ const canonical=origin+(path==='/portfolio'?'/work':path)
+ assert(html.includes('<link rel="canonical" href="'+canonical+'">'),path)
+ assert(html.includes('<meta property="og:url" content="'+canonical+'">'),path)
+ assert(!html.includes('noindex'),path)
+ assert.match(html,/<meta name="keywords" content="[^"]+">/)
+ const data=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])
+ const page=data['@graph'].find(n=>n['@id']===canonical+'#page')
+ assert.equal(page.url,canonical)
+ assert(data['@graph'].some(n=>n['@id']===page.publisher['@id']&&n.address.addressLocality==='Thalassery'))
+ if(path.startsWith('/work/')){
+   const image=page.mainEntity.image
+   assert(sitemap.includes('<image:loc>'+image+'</image:loc>'))
+   assert(existsSync('dist'+new URL(image).pathname))
+ }
+ if(path==='/portfolio')continue
+ urls.add(canonical)
+ titles.add(html.match(/<title>([^<]+)<\/title>/)[1])
+ descriptions.add(html.match(/<meta name="description" content="([^"]+)">/)[1])
+}
+assert.deepEqual(listed.sort(),[...urls].sort())
+assert.equal(titles.size,urls.size)
+assert.equal(descriptions.size,urls.size)
+assert(readPage('/404').includes('content="noindex"'))
+console.log('Verified metadata, structured data and sitemap for '+urls.size+' canonical URLs.')

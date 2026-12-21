@@ -14,7 +14,7 @@ node tools/verify.mjs
 npm run preview -- --host 0.0.0.0 --port 3000 --strictPort
 ```
 
-Serve the build over HTTP with extensionless HTML routing. The included Vercel configuration enables clean URLs. Set SITE_URL to the final public origin before building so the social image resolves to that site. The default is the supplied Flying Colours domain.
+Serve the build over HTTP with extensionless HTML routing. The included Vercel configuration enables clean URLs. The default public origin is https://new-fcim.vercel.app. When changing domains, set SITE_URL before building to update canonical URLs, structured data, sharing images, robots.txt and the sitemap. Edit src/seo.js for page titles, descriptions and project search terms.
 
 ## Editing
 

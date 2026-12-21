@@ -1,3 +1,4 @@
+import {metadata} from './seo.js'
 import {colourPress,readingRoom,shoreline,wavePanel,draftTools} from './prints.js'
 import {pin,board,mix,process,pigments} from './collections.js'
 import {spread,printStack,caseOpener,identity,colourBook,badge,letter,voices,slip,number} from './openings.js'
@@ -173,7 +174,7 @@ function careers(){
  <form id="application"><input name="website" type="text" tabindex="-1" autocomplete="off" hidden>${how()}${mail()}${tel()}${field('Years of experience','years_experience','text',false,'placeholder="e.g. 5" maxlength="40"')}${field('Applying for','role',[...roles.map(r=>r[0]),'Open application'])}${field('Portfolio / website','portfolio_url','url',false,'placeholder="https://" pattern="https?://.+" maxlength="500"')}${field('Tell us about your work','message','textarea',true,'minlength="10"')}${formEnd('Send application','')}${draftTools}</section>`
 }
 export const routes={
- '/':['FCIM',home,'Transform your brand with FCIM. We offer premium branding, digital marketing, web development, and UI/UX design services for startups and enterprises worldwide.'],'/work':['Work',work],'/portfolio':['Portfolio',work],'/about':['About',about],
+ '/':['FCIM',home],'/work':['Work',work],'/portfolio':['Portfolio',work],'/about':['About',about],
  '/services':['Services',()=>spread('palette',intro('What we do','Six disciplines. One standard','Explore what each service includes, or ask us to put together a plan for your project.'),colourBook())+'<section class="service-sheet">'+serviceList(true)+'</section>'+mix(services)+`<div class="between block custom"><div><h2>Need a custom solution?</h2><p>Tell us what you have in mind and we’ll put together a plan for your business.</p></div>${quote('/quote?service=Other','Discuss your project')}</div>`],
  '/careers':['Careers',careers],'/quote':['Get a quote',enquiry],'/contact':['Contact',contact],
  '/testimonials':['Testimonials',()=>spread('voices-page',intro('Testimonials','In our clients’ words'),voices())+'<div class="quote-filters"><button aria-pressed="true">All</button><button>Branding</button><button>Digital</button><button>Campaigns</button></div><div class="reviews">'+reviews.map((r,i)=>{const item=projects.find(p=>p.slug===['','advi-puttupodi','british-chef-cooker','veggio','ubics-cables',''][i]);return item?review(r).replace('</figure>',`<a class="reference" href="/work/${item.slug}">Explore ${item.title} ↗</a></figure>`):review(r)}).join('')+'</div>'+start]
@@ -183,18 +184,10 @@ for(const key in legal){
  routes['/'+key]=[title,()=>intro(firm,title,'Last updated in February 2025')+`<div class="policy"><aside><button class="read-mode" aria-pressed="false">Larger text +</button>${legal[key].map(([heading],i)=>`<a href="#section-${i}">${number(i+1)} &nbsp; ${heading}</a>`).join('')}</aside><div>`+legal[key].map(([heading,body],i)=>`<div id="section-${i}" class="copy">`+
  `<h3>${heading}</h3><p>${body.replace('info@fcim.in',email).replace('+91 98468 93091',mobile)}</p></div>`).join('')+'</div></div>']
 }
-for(const p of projects)routes['/work/'+p.slug]=[p.title,()=>project(p),p.desc]
+for(const p of projects)routes['/work/'+p.slug]=[p.title,()=>project(p)]
 export function render(path,origin){
- const [label,page,description='Flying Colours is a creative agency in Thalassery, Kerala specialising in branding, advertising, digital marketing, web development and UI/UX.']=routes[path]||['Page not found',()=>intro('404','That page isn’t here')+quote('/','Back home')]
- const isHome=path==='/'
- const title=isHome?'FCIM - Flying Colours Integrative Media | Design, Marketing &amp; Web Development':label+' — '+firm
- const keywords=isHome?'<meta name="keywords" content="branding, digital marketing, web development, UI/UX design, logo design, SEO, brand identity">':''
- const meta=`<title>${title}</title><meta name="description" content="${description}">${keywords}
- ${path==='/portfolio'?'<link rel="canonical" href="/work">':''}
- <meta property="og:title" content="${isHome?'FCIM - Flying Colours Integrative Media':title}"><meta property="og:description" content="${isHome?'Ideas that make noise. Premium design, marketing &amp; web development services.':description}">
- <meta property="og:type" content="website"><meta property="og:site_name" content="${firm}">
- <meta property="og:image" content="${new URL('/social.jpg',origin)}">
- <meta name="twitter:card" content="summary_large_image">${path==='/'?'<link rel="preload" href="/signal.webp" imagesrcset="/signal-sm.webp 800w, /signal.webp 1650w" imagesizes="(max-width:760px) 99vw, 60vw" as="image">':''}`
+ const [,page]=routes[path]||['Page not found',()=>intro('404','That page isn’t here')+quote('/','Back home')]
+ const meta=metadata(path,origin)+(path==='/'?'<link rel="preload" href="/signal.webp" imagesrcset="/signal-sm.webp 800w, /signal.webp 1650w" imagesizes="(max-width:760px) 99vw, 60vw" as="image">':'')
  const body='<div class="curtain" aria-hidden="true"><img alt="" width="894" height="279" src="/flying-colours-white.png"></div>'+header(path)+'<main id="main" data-page="'+path.split('/')[1]+'" class="'+(path==='/'?'home':'wrap inner')+'">'+page()+'</main>'+footer(path==='/')
  return {body:body.replaceAll('↗',arrow).replaceAll('↘','<span class="down">'+arrow+'</span>'),meta}
 }
