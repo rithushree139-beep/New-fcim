@@ -18,18 +18,23 @@ const dot='<span class="dot">.</span>'
 const quote=(path='/quote',text='Get a quote')=>`<a class="btn" href="${path}">${text} ${arrow}</a>`
 const nav=[['Work','/work'],['About','/about'],['Services','/services'],['Testimonials','/testimonials'],['Careers','/careers'],['Contact','/contact']]
 const motionButton='<button class="motion-switch" aria-label="Pause animations" title="Pause animations" type="button"><i></i><i></i><i></i><i></i><i></i></button>'
+const homeNav=nav.map(([name,url])=>[url==='/work'?'Portfolio':name,url])
 function header(path){
- const links=nav.map(([name,url])=>`<a href="${url}" ${(path.startsWith(url)||(url==='/work'&&path==='/portfolio'))?'aria-current="page"':''}>${name}</a>`).join('')
+ const request=path==='/'?quote('/quote','Get a Quote'):quote()
+ const links=(path==='/'?homeNav:nav).map(([name,url])=>`<a href="${url}" ${(path.startsWith(url)||(url==='/work'&&path==='/portfolio'))?'aria-current="page"':''}>${name}</a>`).join('')
  return `<div class="reading-line" aria-hidden="true"></div><a class="skip" href="#main">Skip to content</a>
- <header id="top"><div class="wrap bar">${logo}<nav aria-label="Main">${links}</nav><div class="head-tools">${motionButton}${quote()}</div><button id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><i></i><i></i></button></div>
- <nav id="navigation" aria-label="Mobile" hidden>${links}${quote()}<small>Thalassery · Kerala &nbsp; ${phone}</small></nav></header>`
+ <header id="top"><div class="wrap bar">${logo}<nav aria-label="Main">${links}</nav><div class="head-tools">${motionButton}${request}</div><button id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><i></i><i></i></button></div>
+ <nav id="navigation" aria-label="Mobile" hidden>${links}${request}<small>Thalassery · Kerala &nbsp; ${phone}</small></nav></header>`
 }
-function footer(){
+function footer(isHome){
+ const tagline=isHome
+   ?"Ideas that make noise. We're a dedicated brand builder in business development and advertising, delivering impactful strategies that help brands grow and stand out."
+   :firm+' is a branding, digital marketing and web design studio in Thalassery, Kerala.'
  return `<footer>${wavePanel}<div class="wrap">
- <div class="between"><h2>Let’s talk${dot}</h2>${quote('/contact','Contact the studio')}</div>
+ <div class="between"><h2>${isHome?'Ready to Transform Your Brand<span class="dot">?</span>':'Let’s talk'+dot}</h2>${quote('/contact',isHome?'Start a Conversation':'Contact the studio')}</div>
  <div class="foot-grid">
- <div><a href="/" aria-label="Flying Colours home"><img src="/flying-colours-white.png" alt="${firm}" loading="lazy" width="894" height="279"></a><p>${firm} is a branding, digital marketing and web design studio in Thalassery, Kerala.</p></div>
- <div>${nav.map(([n,u])=>`<a href="${u}">${n}</a>`).join('')}<a href="/quote">Get a quote</a></div>
+ <div><a href="/" aria-label="Flying Colours home"><img src="/flying-colours-white.png" alt="${firm}" loading="lazy" width="894" height="279"></a><p>${tagline}</p></div>
+ <div>${(isHome?homeNav:nav).map(([n,u])=>`<a href="${u}">${n}</a>`).join('')}<a href="/quote">${isHome?'Request a Quote':'Get a quote'}</a></div>
  <div><p>${address}</p>${phone}${mobile}${email}${whatsapp}</div>
  <div><a href="https://www.instagram.com/fcim_designs">Instagram ↗</a><a href="https://www.facebook.com/share/1P6yVKcBL2/">Facebook ↗</a><a href="https://www.linkedin.com/in/flying-colours-350a0846">LinkedIn ↗</a></div>
  </div>
@@ -39,8 +44,8 @@ function footer(){
 function hero(){
  return `<section class="hero wrap" data-finish-name="signal">
  <div class="pitch">
- <h1><span class="line">Make</span> <br><span class="line">noise${dot}</span></h1>
- <p>A creative studio in Thalassery, Kerala. We build brands, run ad campaigns and design websites for businesses worldwide.</p>
+ <h1><span class="line">ideas that</span> <br><span class="line">make VOICE<span class="dot">!</span></span></h1>
+ <p>We craft compelling designs, execute powerful marketing strategies, and build stunning websites that drive results for startups and enterprises alike.</p>
  <div class="hero-links"><button class="play" id="play"><span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 3.2Q5 2 6.3 2.8L17 9.2Q18.2 10 17 10.8L6.3 17.2Q5 18 5 16.8Z" fill="currentColor"/></svg></span>Play showreel<small>00:20</small></button><a class="try-art" href="#studio">Design a poster ↓</a></div>
  </div>
  <div class="stage"><div class="signal-field" aria-hidden="true"></div>
@@ -63,8 +68,18 @@ function hero(){
  </section>`
 }
 const cards=(list,archive=false,featured=false)=>`<div class="cards ${archive?'archive':''}">${list.map((p,i)=>`<article ${featured&&i>2?'hidden':''} class="card" data-type="${p.category}"><a href="/work/${p.slug}">${artboard(p.slug)}<h3>${p.title} ${arrow}</h3><small>${p.category}</small>${archive?`<p>${p.desc}</p>`:''}</a>${archive?pin(p):''}</article>`).join('')}</div>`
-const stats=`<dl class="stats">${[['15','Years of experience'],['2,500','Projects completed'],['1,000','Happy clients'],['15','Countries served']].map(([n,t])=>`<div><dt>${t}</dt><dd>${n}<span>+</span></dd></div>`).join('')}</dl>`
-const serviceList=(full=false)=>services.map(([title,text,items,description],i)=>`<details id="service-${i+1}"><summary><small>0${i+1}</small>${title}</summary><div><p>${text}</p>${full?`<p>${description}</p><h3>Select deliverables</h3>`:''}<ul>${items.map(item=>`<li><button class="pick-service" aria-pressed="false">${item}</button></li>`).join('')}</ul>${quote('/quote?service='+encodeURIComponent(title),'Request a quote')}</div></details>`).join('')
+const homeStats=['Years Experience','Projects Delivered','Happy Clients','Countries Served']
+const stats=(isHome=false)=>`<dl class="stats">${[['15','Years of experience'],['2,500','Projects completed'],['1,000','Happy clients'],['15','Countries served']].map(([n,t],i)=>`<div><dt>${isHome?homeStats[i]:t}</dt><dd>${n}<span>+</span></dd></div>`).join('')}</dl>`
+// Keep the additional choices and their order while using FCIM's shorter homepage labels.
+const homeLabels=[
+ ['Brand Identity Development','Logo Design & Guidelines','Marketing Collateral','Social Media Graphics'],
+ ['SEO','Social Media Marketing','PPC Advertising','Content Marketing'],
+ ['Responsive Websites','E-commerce','Web Applications',null,'Performance Optimization'],
+ ['User Research','Wireframing & Prototyping','Mobile App Design',null,'Design Systems'],
+ ['Product Packaging',null,'Brochures & Catalogs','Business Cards','Large Format Printing'],
+ ['Trademark Filing','ISO Certification','Brand Protection',null,'Renewal Management']
+]
+const serviceList=(full=false)=>services.map(([title,text,items,description],i)=>`<details id="service-${i+1}"><summary><small>0${i+1}</small>${title}</summary><div><p>${full?text:description}</p>${full?`<p>${description}</p><h3>Select deliverables</h3>`:''}<ul>${items.map((item,j)=>`<li><button class="pick-service" aria-pressed="false">${full?item:homeLabels[i][j]??item}</button></li>`).join('')}</ul>${quote('/quote?service='+encodeURIComponent(title),full?'Request a quote':'Request a Quote')}</div></details>`).join('')
 const review=([text,by],hidden=false)=>`<figure ${hidden?'hidden':''}><div aria-label="5 out of 5 stars">★★★★★</div><blockquote>${text}</blockquote><figcaption>${by}</figcaption></figure>`
 function clientCarousel(){
  const slides=[reviews[4],...reviews.slice(0,4),reviews[5]]
@@ -74,21 +89,21 @@ function clientCarousel(){
  <button type="button" aria-label="Previous testimonial" data-move="-1">←</button>
  ${slides.map((_,i)=>`<button type="button" aria-label="Go to testimonial ${i+1}" aria-pressed="${i===0}" data-slide="${i}"></button>`).join('')}
  <button type="button" aria-label="Next testimonial" data-move="1">→</button>
- </div></div>${quote('/testimonials','All testimonials')}</section>`
+ </div></div>${quote('/testimonials','What Our Clients Say')}</section>`
 }
 const categoryButtons=(list,label)=>`<div class="categories" role="group" aria-label="${label}">${['All',...new Set(list.map(p=>p.category))].map((type,i)=>`<button aria-pressed="${i===0}">${type}</button>`).join('')}</div>`
 function home(){
- return hero()+`<section id="work" class="block wrap band"><div class="between"><h2>Selected work${dot}</h2>${quote('/work','View all work')}</div>${categoryButtons(projects,'Featured project categories')}${cards(projects,false,true)}<a class="more-work" href="/work">Explore all 19 projects →</a></section>
+ return hero()+`<section id="work" class="block wrap band"><div class="between"><h2>Featured Projects${dot}</h2>${quote('/work','View All Projects')}</div>${categoryButtons(projects,'Featured project categories')}${cards(projects,false,true)}<a class="more-work" href="/work">View All Projects →</a></section>
  ${rack(arrow,dot,pdfs)}
- <section class="wrap block story origin" data-light="1"><div><small>${firm}</small><h2>Born on the Malabar coast. Built for the world${dot}</h2></div><div>
- <p>Flying Colours is a brand building and advertising studio in Thalassery, Kerala. We help businesses reach new customers and keep the ones who already know them.</p>
- <p>A contractor in Riyadh needs a company profile for a client meeting. A food brand in Kerala needs a label a shopper can recognise across the aisle. We start with that moment and design around it.</p>${quote('/about','Read our story')}</div>${shoreline}</section>
- <section class="wrap block band service-sheet"><div class="between"><h2>Our services${dot}</h2>${quote('/services','Explore services')}</div>${serviceList()}</section>
+ <section class="wrap block story origin" data-light="1"><div><small>${firm}</small><h2>Solutions That Drive Results${dot}</h2></div><div>
+ <p>From concept to execution, we provide comprehensive solutions tailored to your business needs.</p>
+ <p>Let's create something extraordinary together. Get in touch today and let's discuss how we can help you achieve your goals.</p>${quote('/about','About')}</div>${shoreline}</section>
+ <section class="wrap block band service-sheet"><div class="between"><h2>Our Services${dot}</h2>${quote('/services','Explore services')}</div>${serviceList()}</section>
  ${posterMaker(arrow,dot)}
- <section class="wrap block clients band"><div class="between"><a href="/about#clients">Our clients ↗</a><button id="pause">Pause</button></div><div class="ticker"><div>${clients.map(n=>`<span>${n}</span>`).join('')}</div></div>${stats}</section>
+ <section class="wrap block clients band"><div class="between"><a href="/about#clients">Trusted by Leading Brands ↗</a><button id="pause">Pause</button></div><div class="ticker"><div>${clients.map(n=>`<span>${n}</span>`).join('')}</div></div>${stats(true)}</section>
  ${clientCarousel()}
  <dialog id="quick-quote" aria-labelledby="quick-title">
- <div class="reader-toolbar"><h2 id="quick-title">Get a quote${dot}</h2><button class="close" aria-label="Close quote form">×</button></div>
+ <div class="reader-toolbar"><h2 id="quick-title">Request a Quote${dot}</h2><button class="close" aria-label="Close quote form">×</button></div>
  <p>Tell us what you need. You can review the draft in WhatsApp before sending.</p>
  ${quoteForm()}
  <a href="/quote">Open the full quote page ↗</a></dialog>`
@@ -122,7 +137,7 @@ function about(){
  return spread('studio',intro('The studio',firm,'Our studio in Thalassery, Kerala helps startups and established businesses build a recognisable identity, find customers and grow through design, advertising and digital experiences.'),identity())+
  studio.map(([h,p],i)=>`<section class="story"><img loading="lazy" alt="" src="${['/riyadh-villas-spread.webp','/ubics-water-tanks.webp','/vedha.webp'][i]}"><div><small>0${i+1} / ${['Our story','Our approach','Our partnerships'][i]}</small><h2>${h}${dot}</h2><p>${p}</p><p>${storyNotes[i]}</p></div></section>`).join('')+
  process()+
- `<section class="block principles"><h2>Our values${dot}</h2><div class="values">${values.map(([t,p],k)=>`<div><button aria-expanded="false"><span>0${k+1}</span><strong>${t}</strong></button><p hidden>${p}</p></div>`).join('')}</div>${stats}</section><section class="block" id="clients"><div class="between"><h2>Our clients${dot}</h2><input type="search" id="find-client" aria-label="Search clients" placeholder="Search clients"></div><p role="status" class="client-total">32 clients · Select a logo to reveal its name</p><div class="logos">${clients.map((name,i)=>`<button class="brand-tile" aria-label="${name}" aria-pressed="false"><img src="/clients/${i+1}.jpg" alt="${name}" loading="lazy"><span>${name}</span></button>`).join('')}</div></section>`
+ `<section class="block principles"><h2>Our values${dot}</h2><div class="values">${values.map(([t,p],k)=>`<div><button aria-expanded="false"><span>0${k+1}</span><strong>${t}</strong></button><p hidden>${p}</p></div>`).join('')}</div>${stats()}</section><section class="block" id="clients"><div class="between"><h2>Our clients${dot}</h2><input type="search" id="find-client" aria-label="Search clients" placeholder="Search clients"></div><p role="status" class="client-total">32 clients · Select a logo to reveal its name</p><div class="logos">${clients.map((name,i)=>`<button class="brand-tile" aria-label="${name}" aria-pressed="false"><img src="/clients/${i+1}.jpg" alt="${name}" loading="lazy"><span>${name}</span></button>`).join('')}</div></section>`
 }
 
 function field(label,name,kind='text',required=true,extra=''){
@@ -158,7 +173,7 @@ function careers(){
  <form id="application"><input name="website" type="text" tabindex="-1" autocomplete="off" hidden>${how()}${mail()}${tel()}${field('Years of experience','years_experience','text',false,'placeholder="e.g. 5" maxlength="40"')}${field('Applying for','role',[...roles.map(r=>r[0]),'Open application'])}${field('Portfolio / website','portfolio_url','url',false,'placeholder="https://" pattern="https?://.+" maxlength="500"')}${field('Tell us about your work','message','textarea',true,'minlength="10"')}${formEnd('Send application','')}${draftTools}</section>`
 }
 export const routes={
- '/':['FCIM',home],'/work':['Work',work],'/portfolio':['Portfolio',work],'/about':['About',about],
+ '/':['FCIM',home,'Transform your brand with FCIM. We offer premium branding, digital marketing, web development, and UI/UX design services for startups and enterprises worldwide.'],'/work':['Work',work],'/portfolio':['Portfolio',work],'/about':['About',about],
  '/services':['Services',()=>spread('palette',intro('What we do','Six disciplines. One standard','Explore what each service includes, or ask us to put together a plan for your project.'),colourBook())+'<section class="service-sheet">'+serviceList(true)+'</section>'+mix(services)+`<div class="between block custom"><div><h2>Need a custom solution?</h2><p>Tell us what you have in mind and we’ll put together a plan for your business.</p></div>${quote('/quote?service=Other','Discuss your project')}</div>`],
  '/careers':['Careers',careers],'/quote':['Get a quote',enquiry],'/contact':['Contact',contact],
  '/testimonials':['Testimonials',()=>spread('voices-page',intro('Testimonials','In our clients’ words'),voices())+'<div class="quote-filters"><button aria-pressed="true">All</button><button>Branding</button><button>Digital</button><button>Campaigns</button></div><div class="reviews">'+reviews.map((r,i)=>{const item=projects.find(p=>p.slug===['','advi-puttupodi','british-chef-cooker','veggio','ubics-cables',''][i]);return item?review(r).replace('</figure>',`<a class="reference" href="/work/${item.slug}">Explore ${item.title} ↗</a></figure>`):review(r)}).join('')+'</div>'+start]
@@ -171,13 +186,15 @@ for(const key in legal){
 for(const p of projects)routes['/work/'+p.slug]=[p.title,()=>project(p),p.desc]
 export function render(path,origin){
  const [label,page,description='Flying Colours is a creative agency in Thalassery, Kerala specialising in branding, advertising, digital marketing, web development and UI/UX.']=routes[path]||['Page not found',()=>intro('404','That page isn’t here')+quote('/','Back home')]
- const title=label+' — '+firm
- const meta=`<title>${title}</title><meta name="description" content="${description}">
+ const isHome=path==='/'
+ const title=isHome?'FCIM - Flying Colours Integrative Media | Design, Marketing &amp; Web Development':label+' — '+firm
+ const keywords=isHome?'<meta name="keywords" content="branding, digital marketing, web development, UI/UX design, logo design, SEO, brand identity">':''
+ const meta=`<title>${title}</title><meta name="description" content="${description}">${keywords}
  ${path==='/portfolio'?'<link rel="canonical" href="/work">':''}
- <meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
+ <meta property="og:title" content="${isHome?'FCIM - Flying Colours Integrative Media':title}"><meta property="og:description" content="${isHome?'Ideas that make noise. Premium design, marketing &amp; web development services.':description}">
  <meta property="og:type" content="website"><meta property="og:site_name" content="${firm}">
  <meta property="og:image" content="${new URL('/social.jpg',origin)}">
  <meta name="twitter:card" content="summary_large_image">${path==='/'?'<link rel="preload" href="/signal.webp" imagesrcset="/signal-sm.webp 800w, /signal.webp 1650w" imagesizes="(max-width:760px) 99vw, 60vw" as="image">':''}`
- const body='<div class="curtain" aria-hidden="true"><img alt="" width="894" height="279" src="/flying-colours-white.png"></div>'+header(path)+'<main id="main" data-page="'+path.split('/')[1]+'" class="'+(path==='/'?'home':'wrap inner')+'">'+page()+'</main>'+footer()
+ const body='<div class="curtain" aria-hidden="true"><img alt="" width="894" height="279" src="/flying-colours-white.png"></div>'+header(path)+'<main id="main" data-page="'+path.split('/')[1]+'" class="'+(path==='/'?'home':'wrap inner')+'">'+page()+'</main>'+footer(path==='/')
  return {body:body.replaceAll('↗',arrow).replaceAll('↘','<span class="down">'+arrow+'</span>'),meta}
 }
